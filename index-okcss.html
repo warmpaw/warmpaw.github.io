@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome to WarmPaw 暖爪毛孩商店</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  /* ===== Base ===== */
+  * {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	/* [disabled]background-color: rgba(115,55,9,0.75); */
+}
+  body { font-family: "Roboto", "Noto Sans TC", Arial, sans-serif; font-weight: 300; color: #777; line-height: 2; font-size: 15px; background: #fff; }
+  a { color: #7ab98c; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  h1, h2, h3 {
+	font-weight: 300;
+	line-height: 1.3;
+	color: rgba(249,253,253,1.00);
+}
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 60px; }
+  .btn { display: inline-block; margin-top: 2.2rem; padding: .75rem 2.2rem; background: #7ab98c; color: #fff; border-radius: 3px; font-size: .9rem; transition: background .2s; }
+  .btn:hover { background: #69a87b; }
+
+  /* ===== 1. Header: nav + hero (images/hero.jpg) ===== */
+  .hero { position: relative; height: 470px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #fff;
+          background: #856464 url("images/hero.jpg") center / cover no-repeat; background-attachment: fixed; }
+  /* ===== Nav (desktop / laptop / tablet) ===== */
+  .logo { position: absolute; top: 0; left: 0; }
+  .site-nav { position: absolute; top: 0; left: 0; right: 0; text-align: center;  }
+  .site-nav ul { list-style: none; display: inline-flex; flex-wrap: wrap; justify-content: center; }
+  .site-nav li + li { border-left: 1px solid rgba(255,255,255,.2); }
+  .site-nav a { display: block; padding: 0 1.9em; line-height: 3.2em; color: #fff; font-size: .8rem; letter-spacing: .03em; text-transform: uppercase; }
+  .site-nav a:hover { background: rgba(255,255,255,.1); }
+  .menu-toggle { display: none; }
+
+  .hero h1 { font-size: 5.6rem; line-height: 1.1; letter-spacing: -.02em; }
+  .hero p { font-size: 1rem; text-transform: uppercase; margin-top: .8rem; }
+
+  /* ===== 2. Welcome ===== */
+  .welcome { background: #f1f1f1; padding: 4.2rem 0 5rem; text-align: center; }
+  .welcome h2 {
+	font-size: 2.9rem;
+	margin-bottom: 1.6rem;
+	color: rgba(0,0,0,1.00);
+}
+  .welcome p { font-size: .85rem; line-height: 2.4; max-width: 1020px; margin: 0 auto; }
+  .welcome strong { color: #000; font-weight: 700; }
+
+  /* ===== 3. Three features ===== */
+  .features { background: #f1f1f1; padding-bottom: 4rem; text-align: center; }
+  .features .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; border-top: 1px solid #e3e3e3; padding-top: 5.5rem; }
+  .features svg { width: 64px; height: 64px; margin: 0 auto 1.6rem; display: block; }
+  .features h3 { font-size: 1.4rem; margin-bottom: 1.6rem; }
+  .features p { font-size: .85rem; line-height: 2.4; }
+
+  /* ===== 4. Cards 2x2 (images/card1-4.jpg) ===== */
+  .cards { padding: 5rem 0 4.5rem; }
+  .cards .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3.2rem 2.6rem; text-align: center; }
+  .cards img { width: 100%; aspect-ratio: 2.9 / 1; object-fit: cover; background: #c9c9c9; margin-bottom: 2rem; }
+  .cards h3 {
+	font-size: 1.9rem;
+	margin-bottom: 1.4rem;
+	color: rgba(0,0,0,1.00);
+}
+  .cards p { font-size: .78rem; line-height: 2.2; padding: 0 1.5rem; }
+
+  /* ===== 5. Quote band (images/quote.jpg) ===== */
+  .quote { padding: 6.5rem 20px; text-align: center; color: #fff; font-size: 1.7rem; font-style: italic; line-height: 1.7;
+           background: #9f8686 url("image/quote.png") center / cover no-repeat; background-attachment: fixed; }
+  .quote p { max-width: 800px; margin: 0 auto; }
+
+  /* ===== 6. Footer ===== */
+  .footer { background: #856464; text-align: center; padding: 4rem 0 3rem; color: #fff; }
+  .footer h2 { color: #fff; font-size: 2.9rem; margin-bottom: .8rem; }
+  .footer p { font-size: 1.15rem; }
+  .social { margin-top: 2.2rem; display: flex; gap: 2rem; justify-content: center; align-items: center; }
+  .social a { color: #fff; display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; }
+  .social a:hover { color: #ffe3b0; }
+  .social svg { width: 26px; height: 26px; }
+  .social .t { font: 700 1.6rem/1 Georgia, serif; }
+
+  /* ===== Mobile ===== */
+  @media (max-width: 800px) {
+    .container { padding: 0 24px; }
+    .features .row, .cards .grid { grid-template-columns: 1fr; }
+    .hero, .quote { background-attachment: scroll; }
+    .hero h1 { font-size: 3.6rem; }
+    .welcome h2, .footer h2 { font-size: 2.2rem; }
+
+    /* 漢堡選單 */
+    .logo { max-width: calc(100% - 76px); }
+    .menu-toggle { display: block; position: fixed; top: 12px; right: 12px; z-index: 101; width: 46px; height: 46px; padding: 10px; border: 0; border-radius: 4px; background: rgba(24,24,24,.75); cursor: pointer; }
+    .menu-toggle span { display: block; height: 3px; margin: 4px 0; border-radius: 2px; background: #fff; transition: transform .2s, opacity .2s; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .site-nav { display: none; position: fixed; top: 66px; left: auto; right: 12px; z-index: 100; width: min(260px, calc(100% - 24px)); max-height: calc(100vh - 78px); overflow-y: auto; background: rgba(24,24,24,.95); border-radius: 4px; text-align: left; }
+    .site-nav.open { display: block; }
+    .site-nav ul { display: block; }
+    .site-nav li + li { border-left: 0; border-top: 1px solid rgba(255,255,255,.15); }
+    .site-nav a { font-size: 1rem; }
+  }
+</style>
+</head>
+<body> 
+
+<!-- 1. Header: nav + hero -->
+<header class="hero">
+  <div class="logo"><img src="image/logo1.png" alt=""></div>
+
+  <button class="menu-toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="site-nav">
+    <span></span><span></span><span></span>
+  </button>
+
+  <nav class="site-nav" id="site-nav" aria-label="主選單">
+    <ul>
+      <li><a href="#promise">品牌承諾</a></li>
+      <li><a href="#formula">挑選配方</a></li>
+      <li><a href="#select">選購三步驟</a></li>
+      <li><a href="#contact">聯絡我們</a></li>
+    </ul>
+  </nav>
+  <h1>WarmPaw 暖爪毛孩商店</h1>
+  <p>給你的毛孩一份好食光</p>
+</header>
+
+<!-- 2. Welcome -->
+<section class="welcome">
+  <div class="container">
+    <h2 id="promise">Welcome to WarmPaw 暖爪</h2>
+    <p>歡迎光臨 <strong>WarmPaw暖爪</strong>官網，給寵物毛孩一份安心又溫暖的好食光，就像人類的幼年、青少年、老年所需要的營養與食物不同，並且不只是營養，從原料到成份和配方都標示清楚，讓你安心地把這一份餐食餵給牠。
+      <br><br>
+      <section id="select"><img src="image/select.jpg" alt=""></section>
+      <br><p><strong>寵物食品選購三步驟：</strong></p>
+      <br>
+1. 先查申報、選可信來源 • 上申報網查詢：在購買前，建議先到農業部「寵物食品申報網」確認產品申報資訊與檢驗抽驗紀錄，避開違規或不合格產品。 • 挑原廠包裝與可靠通路：優先選原廠完整包裝，避免店家自行分裝導致變質或難以追溯來源；若涉及跨境網購含禽畜成分的產品，也要留意檢疫規定。 <br>
+2. 看懂標示與營養結構 • 分清主食、零食與保健品：先看品名、適用對象與用途，主食需確認營養完整均衡（如參考 AAFCO 或 FEDIAF 標準），零食與保健品則不能當正餐替代。 • 檢視成分與必要標示：留意主要原料、添加物、營養分析、淨重、保存方式、有效日期與廠商聯絡資訊。若是保健品，則要多看有效成分含量而非只看原料名稱。<br>
+3. 對齊毛孩需求並做好保存 • 毛孩是狗還是貓？體型大中小？目前幾歲？依毛孩年齡、體況與食量不同去做調整 • 打算買的是主食、罐頭／凍乾、零食還是保健品 • 是否有過敏、挑食或慢性病等狀況，建議先問獸醫師 • 挑對包裝大小與密封保存：依毛孩食量選合適容量，開封後盡快吃完，放在陰涼乾燥處並做好密封，出現異味或變質應立刻停用。
+      
+    </p>
+  </div>
+</section>
+
+<!-- 3. Three features -->
+<section class="features">
+  <div class="container">
+    <div class="row">
+      <article>
+        <!-- briefcase -->
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#b5b5b5" d="M4 20a4 4 0 0 1 4-4h48a4 4 0 0 1 4 4v14H4z"/><path fill="#b5b5b5" d="M4 38h22v4h12v-4h22v14a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path fill="none" stroke="#b5b5b5" stroke-width="5" d="M22 16v-4a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v4"/></svg>
+        <p><strong>特色一&nbsp; Feature one</strong></p>
+<p>•  建立品牌專業、營養與食安的可信度，提升飼主購買信心</p>
+        <a class="btn" href="#">Read More</a>
+      </article>
+      <article>
+        <!-- lock -->
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="none" stroke="#b5b5b5" stroke-width="8" d="M20 28V20a12 12 0 0 1 24 0v8"/><rect x="12" y="26" width="40" height="34" rx="5" fill="#b5b5b5"/></svg>
+        <p><strong>特色二&nbsp; Feature two</strong></p>
+        <p>•  清楚呈現犬貓產品系列與營養成分，讓消費者快速了解</p>
+        <a class="btn" href="#">Read More</a>
+      </article>
+      <article>
+        <!-- globe -->
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#b5b5b5"/><path fill="#f1f1f1" d="M14 18c6-6 14-6 16-2s-6 6-4 10 8 2 6 8-10 4-12 10c-6-6-9-18-6-26zM38 8c8 2 16 10 18 20-4 2-8 0-8-4s-8-2-6-8 0-6-4-8zM40 40c4-2 10 0 12 4-4 8-10 12-16 14 2-6 0-14 4-18z"/></svg>
+        <p><strong>特色三&nbsp; Feature three</strong></p>
+        <p>• 支援行動裝置（RWD 響應式設計），確保手機瀏覽與購物導流體驗</p>
+        <a class="btn" href="#">Read More</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Cards 2x2 -->
+<section class="cards">
+  <div class="container">
+    <div class="grid">
+      <article>
+        <section id="formula"><img src="image/young-01.jpg" alt=""></section>
+        <h3>幼幼毛孩長配方</h3>
+        <p>剛來到新家的幼貓與幼犬，每天都在快速長大、充滿好奇心。在這個關鍵的黃金發育期，牠們需要比成犬貓更高能量、更好吸收的精準營養，為一生的健康打下穩固基礎。</p>
+      </article>
+      <article>
+        <img src="image/youth-01.jpg" alt="">
+        <h3>青壯毛孩均衡配方</h3>
+        <p>步入成年的犬貓正值活力巔峰，無論是每天在家飛簷走壁的貓主子，還是出門盡情奔跑的汪星人，都需要全方位且精準的營養支持，維持最佳狀態。</p>
+      </article>
+      <article>
+        <img src="image/elderly-01.jpg" alt="">
+        <h3>熟齡毛孩關節呵護配方</h3>
+        <p>歲月偷走了牠的活力，但我們可以幫牠留住快樂的腳步。 是否發現家裡的毛孩，最近跳上沙發前會猶豫一下？散步走沒幾步就想停下來休息？或是起身時動作變得有些緩慢？ 毛孩不會喊痛，牠們只是忍受著關節老化的不適。當毛孩步入熟齡，關節軟骨的自然磨損需要更細心的呵護。</p>
+      </article>
+      <article>
+        <img src="image/Snacks-01.jpg" alt="">
+        <h3>毛孩零食</h3>
+        <p>毛孩每天回家時最熱情的迎接、孤單時最溫暖的陪伴，用一生愛著我們，值得最好的美味獎勵。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Quote band -->
+<section class="quote">
+  <p>“Put a short quote or slogan here. It sits over a full-width background photo.”</p>
+</section>
+
+<!-- 6. Footer -->
+<footer class="footer">
+  <div class="container"><br>
+    <p>2016/10/12 創意商品網路行銷班 網頁設計作業</p>
+   
+     <section id="contact"><h3>可在這加入我們的連結 連絡我們 Get in touch</h3></section>
+    <div class="social">
+        <img src="image/line1.png" alt=""><a href="#" aria-label="LINE"><span class="L">LINE</span></a>
+		
+		<a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.200c0-.8.200-1.200 1.400-1.200H17V2h-2.600C11.300 2 10 3.700 10 6v2H8v3h2v11h4V11h2.700l.3-3z"/></svg></a>
+
+      <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 4.6a9 9 0 0 1-2.6.7 4.5 4.5 0 0 0 2-2.5 9 9 0 0 1-2.9 1.1 4.5 4.5 0 0 0-7.7 4.1A12.8 12.8 0 0 1 2.5 3.3a4.5 4.5 0 0 0 1.4 6 4.5 4.5 0 0 1-2-.6v.1a4.5 4.5 0 0 0 3.6 4.4 4.5 4.5 0 0 1-2 .1 4.5 4.5 0 0 0 4.2 3.1A9 9 0 0 1 1 18.3a12.800 12.800 0 0 0 6.900 2c8.300 0 12.800-6.900 12.800-12.800v-.6A9 9 0 0 0 23 4.600z"/></svg></a>
+      
+      <a href="#" aria-label="Dribbble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8.600 2.800c4.400 6 6 9.400 8 17.700M19.100 5.400c-3.700 4.300-8.900 5.700-16.900 5.900M21.700 13.200c-3.500-.9-6.600-.8-8.900 0-2.600.9-5 2.900-7.400 6.300"/></svg></a>
+
+      <a href="#" aria-label="Tumblr"><span class="t">t</span></a>
+      
+    </div>
+  </div>
+</footer>
+
+<script>
+const toggle = document.querySelector('.menu-toggle');
+const nav = document.querySelector('.site-nav');
+
+function setMenu(open) {
+  nav.classList.toggle('open', open);
+  toggle.setAttribute('aria-expanded', open);
+  toggle.setAttribute('aria-label', open ? '關閉選單' : '開啟選單');
+}
+
+// 點三條橫線開關選單
+toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+// 點選單連結或選單以外的地方就關閉
+document.addEventListener('click', e => {
+  if (e.target.closest('.site-nav a') || !e.target.closest('.site-nav, .menu-toggle')) setMenu(false);
+});
+// 按 Esc 關閉
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+// 視窗放大回桌機版時重設
+window.matchMedia('(max-width: 800px)').addEventListener('change', () => setMenu(false));
+</script>
+
+</body>
+</html>

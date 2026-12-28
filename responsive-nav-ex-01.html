@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<!-- 這一行一定要有,手機版才會生效 -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>響應式導覽列範例</title>
+<style>
+/* ===== 顏色:改這裡即可換成你的網站風格 ===== */
+:root{ --bar:#856464; --text:#fff; --panel:#1f4e62; --focus:#ffd166; }
+
+*{ box-sizing:border-box; }
+body{ margin:0; font-family:system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif; line-height:1.7; }
+
+.site-header{
+  position:sticky; top:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
+  padding:0 16px; background:var(--bar); color:var(--text);
+}
+.logo{ color:var(--text); text-decoration:none; font-size:1.25rem; font-weight:700; padding:14px 0; }
+.site-nav ul{ list-style:none; margin:0; padding:0; }
+.site-nav a, .sub-toggle{
+  display:block; width:100%; padding:14px 16px;
+  color:var(--text); background:none; border:0;
+  font:inherit; text-align:left; text-decoration:none; cursor:pointer;
+}
+.site-nav a:hover, .sub-toggle:hover{ background:rgba(255,255,255,.12); }
+a:focus-visible, button:focus-visible{ outline:3px solid var(--focus); outline-offset:-3px; }
+.sub-toggle::after{ content:" ▾"; }
+.submenu{ display:none; background:var(--panel); }
+.has-sub.open > .submenu{ display:block; }
+
+/* ===== 桌機、筆電、平板(寬度 769px 以上) ===== */
+.menu-toggle{ display:none; }
+.menu{ display:flex; }
+.has-sub{ position:relative; }
+.submenu{ position:absolute; right:0; min-width:180px; }
+
+/* ===== 手機(寬度 768px 以下) ===== */
+@media (max-width:768px){
+  .menu-toggle{
+    display:block; margin-left:auto; width:44px; height:44px; padding:10px;
+    background:none; border:0; cursor:pointer;
+  }
+  /* 三條橫線 */
+  .menu-toggle span{
+    display:block; height:3px; margin:4px 0; border-radius:2px;
+    background:var(--text); transition:transform .2s, opacity .2s;
+  }
+  /* 開啟時變成 X */
+  .menu-toggle[aria-expanded="true"] span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+  .menu-toggle[aria-expanded="true"] span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+  .site-nav{ display:none; width:100%; max-height:calc(100vh - 72px); overflow-y:auto; }
+  .site-nav.open{ display:block; }
+  .menu{ display:block; }
+  .submenu{ position:static; }
+  .submenu a{ padding-left:36px; }
+}
+
+main{ max-width:960px; margin:0 auto; padding:24px 16px; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo" href="index.html">我的網站</a>
+
+  <button class="menu-toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="site-nav">
+    <span></span><span></span><span></span>
+  </button>
+
+  <!-- ===== 網站架構:改成你自己的頁面名稱與連結 ===== -->
+  <nav class="site-nav" id="site-nav" aria-label="主選單">
+    <ul class="menu">
+      <li><a href="index.html">首頁</a></li>
+      <li><a href="about.html">關於我們</a></li>
+      <li class="has-sub">
+        <button class="sub-toggle" type="button" aria-expanded="false">產品服務</button>
+        <ul class="submenu">
+          <li><a href="product-a.html">產品 A</a></li>
+          <li><a href="product-b.html">產品 B</a></li>
+          <li><a href="service.html">服務項目</a></li>
+        </ul>
+      </li>
+      <li><a href="news.html">最新消息</a></li>
+      <li><a href="contact.html">聯絡我們</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>  
+	<section class="welcome">
+  <div class="container"><br>
+  
+  <p>給你的毛孩一份好食光</p>
+    <h1 id="promise">Welcome to WarmPaw 暖爪商店</h1>
+    <p>歡迎光臨 <strong>WarmPaw暖爪</strong>官網，給寵物毛孩一份安心又溫暖的好食光，就像人類的幼年、青少年、老年所需要的營養與食物不同，並且不只是營養，從原料到成份和配方都標示清楚，讓你安心地把這一份餐食餵給牠。
+      <br><br>
+      
+	<section id="select"><img src="image/select.jpg" alt=""></section>
+      <br><p><strong>寵物食品選購三步驟：</strong></p>
+      <br>
+1. 先查申報、選可信來源 • 上申報網查詢：在購買前，建議先到農業部「寵物食品申報網」確認產品申報資訊與檢驗抽驗紀錄，避開違規或不合格產品。 • 挑原廠包裝與可靠通路：優先選原廠完整包裝，避免店家自行分裝導致變質或難以追溯來源；若涉及跨境網購含禽畜成分的產品，也要留意檢疫規定。 <br>
+2. 看懂標示與營養結構 • 分清主食、零食與保健品：先看品名、適用對象與用途，主食需確認營養完整均衡（如參考 AAFCO 或 FEDIAF 標準），零食與保健品則不能當正餐替代。 • 檢視成分與必要標示：留意主要原料、添加物、營養分析、淨重、保存方式、有效日期與廠商聯絡資訊。若是保健品，則要多看有效成分含量而非只看原料名稱。<br>
+3. 對齊毛孩需求並做好保存 • 毛孩是狗還是貓？體型大中小？目前幾歲？依毛孩年齡、體況與食量不同去做調整 • 打算買的是主食、罐頭／凍乾、零食還是保健品 • 是否有過敏、挑食或慢性病等狀況，建議先問獸醫師 • 挑對包裝大小與密封保存：依毛孩食量選合適容量，開封後盡快吃完，放在陰涼乾燥處並做好密封，出現異味或變質應立刻停用。
+      
+    </p>
+  </div>
+</section><br>
+
+  <h1>網頁內容放這裡</h1>
+  <p>把瀏覽器視窗縮窄到 768px 以下,右上方就會出現三條橫線。<br>
+    <br>
+    寵物食品選購三步驟： 1. 先查申報、選可信來源 • 上申報網查詢：在購買前，建議先到農業部「寵物食品申報網」確認產品申報資訊與檢驗抽驗紀錄，避開違規或不合格產品。 • 挑原廠包裝與可靠通路：優先選原廠完整包裝，避免店家自行分裝導致變質或難以追溯來源；若涉及跨境網購含禽畜成分的產品，也要留意檢疫規定。 2. 看懂標示與營養結構 • 分清主食、零食與保健品：先看品名、適用對象與用途，主食需確認營養完整均衡（如參考 AAFCO 或 FEDIAF 標準），零食與保健品則不能當正餐替代。 • 檢視成分與必要標示：留意主要原料、添加物、營養分析、淨重、保存方式、有效日期與廠商聯絡資訊。若是保健品，則要多看有效成分含量而非只看原料名稱。 3. 對齊毛孩需求並做好保存 • 毛孩是狗還是貓？體型大中小？目前幾歲？依毛孩年齡、體況與食量不同去做調整 • 打算買的是主食、罐頭／凍乾、零食還是保健品 • 是否有過敏、挑食或慢性病等狀況，建議先問獸醫師 • 挑對包裝大小與密封保存：依毛孩食量選合適容量，開封後盡快吃完，放在陰涼乾燥處並做好密封，出現異味或變質應立刻停用。<br><br>
+  寵物食品選購三步驟： 1. 先查申報、選可信來源 • 上申報網查詢：在購買前，建議先到農業部「寵物食品申報網」確認產品申報資訊與檢驗抽驗紀錄，避開違規或不合格產品。 • 挑原廠包裝與可靠通路：優先選原廠完整包裝，避免店家自行分裝導致變質或難以追溯來源；若涉及跨境網購含禽畜成分的產品，也要留意檢疫規定。 2. 看懂標示與營養結構 • 分清主食、零食與保健品：先看品名、適用對象與用途，主食需確認營養完整均衡（如參考 AAFCO 或 FEDIAF 標準），零食與保健品則不能當正餐替代。 • 檢視成分與必要標示：留意主要原料、添加物、營養分析、淨重、保存方式、有效日期與廠商聯絡資訊。若是保健品，則要多看有效成分含量而非只看原料名稱。 3. 對齊毛孩需求並做好保存 • 毛孩是狗還是貓？體型大中小？目前幾歲？依毛孩年齡、體況與食量不同去做調整 • 打算買的是主食、罐頭／凍乾、零食還是保健品 • 是否有過敏、挑食或慢性病等狀況，建議先問獸醫師 • 挑對包裝大小與密封保存：依毛孩食量選合適容量，開封後盡快吃完，放在陰涼乾燥處並做好密封，出現異味或變質應立刻停用。<br><br><br></p>
+</main>
+
+<script>
+const toggle = document.querySelector('.menu-toggle');
+const nav = document.querySelector('.site-nav');
+const subs = document.querySelectorAll('.has-sub');
+
+function setSub(li, open){
+  li.classList.toggle('open', open);
+  li.querySelector('.sub-toggle').setAttribute('aria-expanded', open);
+}
+function setMenu(open){
+  nav.classList.toggle('open', open);
+  toggle.setAttribute('aria-expanded', open);
+  toggle.setAttribute('aria-label', open ? '關閉選單' : '開啟選單');
+  if (!open) subs.forEach(li => setSub(li, false));
+}
+
+// 點三條橫線:開關選單
+toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+
+// 點子選單標題:展開或收合
+subs.forEach(li => li.querySelector('.sub-toggle')
+  .addEventListener('click', () => setSub(li, !li.classList.contains('open'))));
+
+// 點選單以外的地方,或點了連結:關閉
+document.addEventListener('click', e => {
+  if (!e.target.closest('.site-header') || e.target.closest('.site-nav a')) setMenu(false);
+});
+// 按 Esc 關閉
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+// 視窗寬度跨過手機/桌機界線時重設
+window.matchMedia('(max-width:768px)').addEventListener('change', () => setMenu(false));
+</script>
+</body>
+</html>
